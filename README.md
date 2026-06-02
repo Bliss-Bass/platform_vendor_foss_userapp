@@ -1,33 +1,66 @@
 # Applications
 
-Additional FOSS applications installed on first boot. 
+FOSS applications installed on first boot. Adapted from [Glodroid](https://github.com/GloDroid/glodroid_external_apks).
 
-This method was adapted from [Glodroid](https://github.com/GloDroid/glodroid_external_apks) and is not currently supported by the AOSP.
+APK prebuilts are **not** committed. Download F-Droid universal builds with the scripts in `tools/`:
 
-## Instructions
-
-Clone to vendor/foss_userapp
 ```bash
-git clone https://github.com/Bliss-Bass/platform_vendor_foss_userapp vendor/foss_userapp
+# From this repo checkout:
+USE_FOSS_USERAPPS=true ./tools/sync-prebuilts.sh
+
+# Force refresh all APKs:
+FOSS_USERAPP_FETCH=true ./tools/sync-prebuilts.sh
+
+# Self-test (downloads Termux ~114 MB):
+./tools/test-prebuilts.sh
 ```
 
-Then add your import from vendor:
+## AOSP setup
+
+Clone into the vendor tree (or symlink your dev checkout):
+
 ```bash
-
-$(call inherit-product, vendor/foss_userapp/prebuilts/apks/foss-userapp-apks.mk)
-
+git clone git@github.com:Bliss-Bass/platform_vendor_foss_userapp.git vendor/foss_userapp
+# or: ln -s ~/projects/platform_vendor_foss_userapp vendor/foss_userapp
 ```
 
-## Usage
+Inherit from your product makefile:
 
-The apps are includes based on variaous build environment flags:
+```makefile
+ifeq ($(USE_FOSS_USERAPPS),true)
+$(call inherit-product-if-exists, vendor/foss_userapp/prebuilts/apks/foss-userapp-apks.mk)
+endif
+```
 
-**All Builds**
+ax86-lite builds: `./tools/build.sh --extras --foss-userapps` (calls `vendor/foss_userapp/tools/sync-prebuilts.sh`).
 
-* `BLISS_SUPER_VANILLA` - Does not include Termux apk
-* Neo-Store is included in all FOSS builds
+Legacy Bliss-Bass FOSS builds also enable preinstall when `BLISS_BUILD_VARIANT=foss`.
 
-**FOSS Builds**
-(When `BLISS_BUILD_VARIANT` is `foss`)
-* `USE_AURORA_STORE` - Includes Aurora Store apk
-* `USE_DROIDIFY_APP` - Includes Droidify Store instead of Neo-Store
+## Build flags
+
+| Flag | Effect |
+|------|--------|
+| `USE_FOSS_USERAPPS=true` | ax86-lite `--foss-userapps` |
+| `BLISS_BUILD_VARIANT=foss` | Legacy Bliss FOSS builds |
+| `BLISS_SUPER_VANILLA=true` | Skip Termux |
+| `USE_AURORA_STORE=true` | Include Aurora Store |
+| `USE_DROIDIFY_APP=true` | Droidify instead of Neo Store |
+
+Default app set: **Termux** + **Neo Store** + **Obtainium** (unless super-vanilla).
+
+Pin a F-Droid versionCode: `TERMUX_APK_VERSION_CODE=1002 ./tools/download-fdroid-apks.sh`
+
+## Layout
+
+| Path | Role |
+|------|------|
+| `tools/apps.manifest` | F-Droid package map |
+| `tools/download-fdroid-apks.sh` | Download universal APKs |
+| `tools/verify-prebuilts.sh` | ABI / metadata checks |
+| `tools/sync-prebuilts.sh` | Download-if-missing + verify |
+| `prebuilts/apks/foss-userapp-apks.mk` | PRODUCT_COPY_FILES |
+| `prebuilts/apks/preinstall.sh` | First-boot installer |
+| `prebuilts/apks/preinstall.rc` | Init service |
+| `prebuilts/apks/*.apk` | F-Droid APKs (gitignored) |
+
+Install log on device: `/data/misc/bassapks/install_apk.log`
