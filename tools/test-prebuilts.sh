@@ -19,7 +19,7 @@ echo "== test 1: list apps (core + store) =="
 # shellcheck source=common.sh
 source "${SCRIPT_DIR}/common.sh"
 mapfile -t apps < <(foss_userapp_list_apps)
-expected=(termux.apk neostore.apk obtainium.apk)
+expected=(termux.apk_all neostore.apk_all obtainium.apk_all)
 for e in "${expected[@]}"; do
     found=0
     for a in "${apps[@]}"; do
@@ -34,22 +34,22 @@ echo "OK: app list ${apps[*]}"
 
 echo
 echo "== test 2: download + verify (termux only — ~114 MB) =="
-export FOSS_USERAPP_APPS=termux.apk
+export FOSS_USERAPP_APPS=termux.apk_all
 "${SCRIPT_DIR}/download-fdroid-apks.sh" "$FOSS_USERAPP_PREBUILTS_DIR"
 
-abis=$(unzip -l "${FOSS_USERAPP_PREBUILTS_DIR}/termux.apk" | awk '/lib\// {print $4}' | sed 's|lib/||;s|/.*||' | sort -u | tr '\n' ' ')
+abis=$(unzip -l "${FOSS_USERAPP_PREBUILTS_DIR}/termux.apk_all" | awk '/lib\// {print $4}' | sed 's|lib/||;s|/.*||' | sort -u | tr '\n' ' ')
 echo "Termux ABIs: $abis"
 echo "$abis" | grep -q x86_64 || { echo "FAIL: termux missing x86_64"; exit 1; }
 echo "OK: termux has x86_64"
 
 echo
 echo "== test 3: verify fails when neostore missing =="
-export FOSS_USERAPP_APPS=termux.apk,neostore.apk
+export FOSS_USERAPP_APPS=termux.apk_all,neostore.apk_all
 if FOSS_USERAPP_PREBUILTS_DIR="$FOSS_USERAPP_PREBUILTS_DIR" "${SCRIPT_DIR}/verify-prebuilts.sh"; then
-    echo "FAIL: verify should fail when neostore.apk missing" >&2
+    echo "FAIL: verify should fail when neostore.apk_all missing" >&2
     exit 1
 fi
-echo "OK: verify correctly failed on missing neostore.apk"
+echo "OK: verify correctly failed on missing neostore.apk_all"
 
 echo
 echo "All tests passed."

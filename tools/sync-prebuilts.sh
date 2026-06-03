@@ -24,6 +24,7 @@ if [[ ! -d "$FOSS_USERAPP_DIR" ]]; then
 fi
 
 mkdir -p "$PREBUILTS_DIR"
+foss_userapp_migrate_legacy_names "$PREBUILTS_DIR"
 
 for required in foss-userapp-apks.mk preinstall.sh preinstall.rc; do
     if [[ ! -f "${PREBUILTS_DIR}/${required}" ]]; then

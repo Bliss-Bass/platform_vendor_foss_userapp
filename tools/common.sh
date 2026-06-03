@@ -53,7 +53,7 @@ foss_userapp_scope_enabled() {
 foss_userapp_should_install() {
     local output_apk="$1"
     local scope="$2"
-    if [[ "$output_apk" == "termux.apk" && "${BLISS_SUPER_VANILLA:-false}" == "true" ]]; then
+    if [[ "$output_apk" == "termux.apk_all" && "${BLISS_SUPER_VANILLA:-false}" == "true" ]]; then
         return 1
     fi
     foss_userapp_scope_enabled "$scope"
@@ -87,8 +87,23 @@ foss_userapp_manifest_row() {
 }
 
 version_override_var() {
-    local base="${1%.apk}"
+    local base="${1%.apk_all}"
+    base="${base%.apk}"
     echo "$(echo "$base" | tr '[:lower:]' '[:upper:]' | tr '.' '_')_APK_VERSION_CODE"
+}
+
+# Rename legacy *.apk prebuilts to Glodroid *.apk_all names (Soong A16+ compat).
+foss_userapp_migrate_legacy_names() {
+    local dir="$1"
+    local base legacy modern
+    for base in termux neostore obtainium aurorastore droidify; do
+        legacy="${dir}/${base}.apk"
+        modern="${dir}/${base}.apk_all"
+        if [[ -f "$legacy" && ! -f "$modern" ]]; then
+            echo "=> Migrating ${base}.apk -> ${base}.apk_all"
+            mv "$legacy" "$modern"
+        fi
+    done
 }
 
 fetch_fdroid_suggested_version_code() {

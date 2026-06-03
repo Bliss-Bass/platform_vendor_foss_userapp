@@ -1,2 +1,6 @@
 prebuilts/apks/*.apk
+prebuilts/apks/*.apk_all
+prebuilts/apks/*.apk_x86_64
+prebuilts/apks/*.apk_arm64
+prebuilts/apks/*.apk_arm
 tools/.cache/

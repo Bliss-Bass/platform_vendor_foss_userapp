@@ -1,7 +1,10 @@
 # FOSS preinstall apps — F-Droid universal APK sources
 #
 # Columns (pipe-separated):
-#   output_apk | fdroid_package | require_x86_64 | scope | notes
+#   output_file | fdroid_package | require_x86_64 | scope | notes
+#
+# output_file uses Glodroid naming on disk: *.apk_all (universal), *.apk_x86_64, etc.
+# preinstall.sh installs termux.apk -> looks for termux.apk_all on device.
 #
 # scope:
 #   core     — always downloaded/verified when USE_FOSS_USERAPPS is enabled
@@ -11,8 +14,8 @@
 #
 # require_x86_64: yes | warn | no  (see verify-prebuilts.sh)
 
-termux.apk|com.termux|yes|core|F-Droid stable universal; needs x86_64 on ax86-lite
-neostore.apk|com.machiav3lli.fdroid|no|store|Neo Store (com.machiav3lli.fdroid)
-aurorastore.apk|com.aurora.store|no|aurora|When USE_AURORA_STORE=true
-droidify.apk|com.looker.droidify|no|droidify|When USE_DROIDIFY_APP=true
-obtainium.apk|dev.imranr.obtainium.fdroid|warn|core|F-Droid flavor for store updates
+termux.apk_all|com.termux|yes|core|F-Droid stable universal; needs x86_64 on ax86-lite
+neostore.apk_all|com.machiav3lli.fdroid|no|store|Neo Store (com.machiav3lli.fdroid)
+aurorastore.apk_all|com.aurora.store|no|aurora|When USE_AURORA_STORE=true
+droidify.apk_all|com.looker.droidify|no|droidify|When USE_DROIDIFY_APP=true
+obtainium.apk_all|dev.imranr.obtainium.fdroid|warn|core|F-Droid flavor for store updates

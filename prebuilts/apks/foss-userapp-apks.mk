@@ -1,13 +1,11 @@
 # FOSS user-app preinstall (vendor/foss_userapp/prebuilts/apks/)
 #
-# Enabled when:
-#   USE_FOSS_USERAPPS=true   — ax86-lite / Waydroid builds (--foss-userapps)
-#   BLISS_BUILD_VARIANT=foss — legacy Bliss-Bass FOSS builds
+# Source prebuilts use Glodroid-style names (*.apk_all) so Soong fsgen does not
+# treat PRODUCT_COPY_FILES entries as android_app_import APK modules (A16+).
 #
-# APKs should be F-Droid universal builds. Refresh on the build host with
-# vendor/ax86-lite/tools/foss_userapp/download-fdroid-apks.sh (see ax86-lite docs).
+# Enabled when USE_FOSS_USERAPPS=true or BLISS_BUILD_VARIANT=foss.
 
-LOCAL_PATH := $(call my-dir)
+FOSS_USERAPP_PREBUILT_DIR := vendor/foss_userapp/prebuilts/apks
 
 FOSS_USERAPP_PREINSTALL := false
 ifeq ($(USE_FOSS_USERAPPS),true)
@@ -20,28 +18,28 @@ endif
 ifeq ($(FOSS_USERAPP_PREINSTALL),true)
 
 PRODUCT_COPY_FILES += \
-    $(LOCAL_PATH)/preinstall.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/foss-preinstall.rc \
-    $(LOCAL_PATH)/preinstall.sh:$(TARGET_COPY_OUT_VENDOR)/etc/preinstall/foss-preinstall.sh
+    $(FOSS_USERAPP_PREBUILT_DIR)/preinstall.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/foss-preinstall.rc \
+    $(FOSS_USERAPP_PREBUILT_DIR)/preinstall.sh:$(TARGET_COPY_OUT_VENDOR)/etc/preinstall/foss-preinstall.sh
 
 ifneq ($(BLISS_SUPER_VANILLA),true)
 PRODUCT_COPY_FILES += \
-    $(LOCAL_PATH)/termux.apk:$(TARGET_COPY_OUT_VENDOR)/etc/preinstall/termux.apk_all
+    $(FOSS_USERAPP_PREBUILT_DIR)/termux.apk_all:$(TARGET_COPY_OUT_VENDOR)/etc/preinstall/termux.apk_all
 endif
 
 ifeq ($(USE_AURORA_STORE),true)
 PRODUCT_COPY_FILES += \
-    $(LOCAL_PATH)/aurorastore.apk:$(TARGET_COPY_OUT_VENDOR)/etc/preinstall/aurorastore.apk_all
+    $(FOSS_USERAPP_PREBUILT_DIR)/aurorastore.apk_all:$(TARGET_COPY_OUT_VENDOR)/etc/preinstall/aurorastore.apk_all
 endif
 
 ifeq ($(USE_DROIDIFY_APP),true)
 PRODUCT_COPY_FILES += \
-    $(LOCAL_PATH)/droidify.apk:$(TARGET_COPY_OUT_VENDOR)/etc/preinstall/droidify.apk_all
+    $(FOSS_USERAPP_PREBUILT_DIR)/droidify.apk_all:$(TARGET_COPY_OUT_VENDOR)/etc/preinstall/droidify.apk_all
 else
 PRODUCT_COPY_FILES += \
-    $(LOCAL_PATH)/neostore.apk:$(TARGET_COPY_OUT_VENDOR)/etc/preinstall/neostore.apk_all
+    $(FOSS_USERAPP_PREBUILT_DIR)/neostore.apk_all:$(TARGET_COPY_OUT_VENDOR)/etc/preinstall/neostore.apk_all
 endif
 
 PRODUCT_COPY_FILES += \
-    $(LOCAL_PATH)/obtainium.apk:$(TARGET_COPY_OUT_VENDOR)/etc/preinstall/obtainium.apk_all
+    $(FOSS_USERAPP_PREBUILT_DIR)/obtainium.apk_all:$(TARGET_COPY_OUT_VENDOR)/etc/preinstall/obtainium.apk_all
 
 endif # FOSS_USERAPP_PREINSTALL

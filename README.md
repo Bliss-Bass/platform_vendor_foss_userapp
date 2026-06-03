@@ -48,6 +48,8 @@ Legacy Bliss-Bass FOSS builds also enable preinstall when `BLISS_BUILD_VARIANT=f
 
 Default app set: **Termux** + **Neo Store** + **Obtainium** (unless super-vanilla).
 
+Prebuilt files on disk use Glodroid names (`termux.apk_all`, not `termux.apk`) so Android 16 Soong fsgen accepts `PRODUCT_COPY_FILES` entries.
+
 Pin a F-Droid versionCode: `TERMUX_APK_VERSION_CODE=1002 ./tools/download-fdroid-apks.sh`
 
 ## Layout
@@ -61,6 +63,6 @@ Pin a F-Droid versionCode: `TERMUX_APK_VERSION_CODE=1002 ./tools/download-fdroid
 | `prebuilts/apks/foss-userapp-apks.mk` | PRODUCT_COPY_FILES |
 | `prebuilts/apks/preinstall.sh` | First-boot installer |
 | `prebuilts/apks/preinstall.rc` | Init service |
-| `prebuilts/apks/*.apk` | F-Droid APKs (gitignored) |
+| `prebuilts/apks/*.apk_all` | F-Droid universal APKs (gitignored) |
 
 Install log on device: `/data/misc/bassapks/install_apk.log`
