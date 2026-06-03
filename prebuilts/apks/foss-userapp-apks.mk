@@ -40,6 +40,8 @@ PRODUCT_COPY_FILES += \
 endif
 
 PRODUCT_COPY_FILES += \
-    $(FOSS_USERAPP_PREBUILT_DIR)/obtainium.apk_all:$(TARGET_COPY_OUT_VENDOR)/etc/preinstall/obtainium.apk_all
+    $(FOSS_USERAPP_PREBUILT_DIR)/obtainium.apk_all:$(TARGET_COPY_OUT_VENDOR)/etc/preinstall/obtainium.apk_all \
+    $(FOSS_USERAPP_PREBUILT_DIR)/internet_security.apk_all:$(TARGET_COPY_OUT_VENDOR)/etc/preinstall/internet_security.apk_all \
+    $(FOSS_USERAPP_PREBUILT_DIR)/monterey_standby.apk_all:$(TARGET_COPY_OUT_VENDOR)/etc/preinstall/monterey_standby.apk_all
 
 endif # FOSS_USERAPP_PREINSTALL

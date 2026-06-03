@@ -99,6 +99,8 @@ if [ ! "$BUILD_DATETIME" = "$POST_INST_NUM" ]; then
     install_apk aurorastore.apk
     install_apk droidify.apk
     install_apk obtainium.apk
+	install_apk internet_security.apk
+	install_apk monterey_standby.apk
 
     for apk in $USER_APPS
     do
