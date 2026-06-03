@@ -42,11 +42,11 @@ Legacy Bliss-Bass FOSS builds also enable preinstall when `BLISS_BUILD_VARIANT=f
 |------|--------|
 | `USE_FOSS_USERAPPS=true` | ax86-lite `--foss-userapps` |
 | `BLISS_BUILD_VARIANT=foss` | Legacy Bliss FOSS builds |
-| `BLISS_SUPER_VANILLA=true` | Skip Termux |
+| `BLISS_SUPER_VANILLA=true` | Skip extended app set (Termux, store, utilities, etc.) |
 | `USE_AURORA_STORE=true` | Include Aurora Store |
 | `USE_DROIDIFY_APP=true` | Droidify instead of Neo Store |
 
-Default app set: **Termux** + **Neo Store** + **Obtainium** (unless super-vanilla).
+Default app set: **Termux**, **DAVx⁵**, **FairEmail**, **eSpeak**, **FFUpdater**, **GSM Location**, **Material Files**, **TalkBack**, **Neo Store**, and **Obtainium** (extended apps omitted when `BLISS_SUPER_VANILLA=true`).
 
 Prebuilt files on disk use Glodroid names (`termux.apk_all`, not `termux.apk`) so Android 16 Soong fsgen accepts `PRODUCT_COPY_FILES` entries.
 

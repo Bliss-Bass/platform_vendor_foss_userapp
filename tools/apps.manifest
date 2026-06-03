@@ -8,13 +8,21 @@
 #
 # scope:
 #   core     — always downloaded/verified when USE_FOSS_USERAPPS is enabled
+#   extended — included when BLISS_SUPER_VANILLA is not set (with termux, etc.)
 #   store    — default store (Neo Store) when USE_DROIDIFY_APP is not set
 #   droidify — only when USE_DROIDIFY_APP=true
 #   aurora   — only when USE_AURORA_STORE=true
 #
 # require_x86_64: yes | warn | no  (see verify-prebuilts.sh)
 
-termux.apk_all|com.termux|yes|core|F-Droid stable universal; needs x86_64 on ax86-lite
+termux.apk_all|com.termux|yes|extended|F-Droid stable universal; needs x86_64 on ax86-lite
+davdroid.apk_all|at.bitfire.davdroid|no|extended|DAVx⁵ calendar/contacts sync
+email.apk_all|eu.faircode.email|no|extended|FairEmail
+espeak.apk_all|com.reecedunn.espeak|no|extended|eSpeak TTS
+ffupdater.apk_all|de.marmaro.krt.ffupdater|no|extended|FFUpdater
+gsmlocation.apk_all|org.fitchfamily.android.gsmlocation|no|extended|GSM Location
+materialfiles.apk_all|me.zhanghai.android.files|no|extended|Material Files
+talkback.apk_all|com.android.talkback|no|extended|TalkBack accessibility
 neostore.apk_all|com.machiav3lli.fdroid|no|store|Neo Store (com.machiav3lli.fdroid)
 aurorastore.apk_all|com.aurora.store|no|aurora|When USE_AURORA_STORE=true
 droidify.apk_all|com.looker.droidify|no|droidify|When USE_DROIDIFY_APP=true

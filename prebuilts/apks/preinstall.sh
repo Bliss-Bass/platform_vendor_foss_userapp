@@ -95,12 +95,19 @@ POST_INST_NUM=$(cat "$POST_INST" 2>/dev/null)
 if [ ! "$BUILD_DATETIME" = "$POST_INST_NUM" ]; then
     set_custom_package_perms
     install_apk termux.apk
+    install_apk davdroid.apk
+    install_apk email.apk
+    install_apk espeak.apk
+    install_apk ffupdater.apk
+    install_apk gsmlocation.apk
+    install_apk materialfiles.apk
+    install_apk talkback.apk
     install_apk neostore.apk
     install_apk aurorastore.apk
     install_apk droidify.apk
     install_apk obtainium.apk
-	install_apk internet_security.apk
-	install_apk monterey_standby.apk
+    install_apk internet_security.apk
+    install_apk monterey_standby.apk
 
     for apk in $USER_APPS
     do

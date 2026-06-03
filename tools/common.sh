@@ -32,6 +32,7 @@ foss_userapp_scope_enabled() {
     local scope="$1"
     case "$scope" in
         core) return 0 ;;
+        extended) return 0 ;;
         store)
             if [[ "${USE_DROIDIFY_APP:-false}" == "true" ]]; then
                 return 1
@@ -53,7 +54,7 @@ foss_userapp_scope_enabled() {
 foss_userapp_should_install() {
     local output_apk="$1"
     local scope="$2"
-    if [[ "$output_apk" == "termux.apk_all" && "${BLISS_SUPER_VANILLA:-false}" == "true" ]]; then
+    if [[ "${BLISS_SUPER_VANILLA:-false}" == "true" && "$scope" != "core" ]]; then
         return 1
     fi
     foss_userapp_scope_enabled "$scope"
@@ -96,7 +97,8 @@ version_override_var() {
 foss_userapp_migrate_legacy_names() {
     local dir="$1"
     local base legacy modern
-    for base in termux neostore obtainium aurorastore droidify; do
+    for base in termux davdroid email espeak ffupdater gsmlocation materialfiles talkback \
+        neostore obtainium aurorastore droidify; do
         legacy="${dir}/${base}.apk"
         modern="${dir}/${base}.apk_all"
         if [[ -f "$legacy" && ! -f "$modern" ]]; then
