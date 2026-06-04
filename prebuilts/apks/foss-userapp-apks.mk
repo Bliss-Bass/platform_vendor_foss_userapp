@@ -35,6 +35,8 @@ PRODUCT_COPY_FILES += \
     $(FOSS_USERAPP_PREBUILT_DIR)/talkback.apk_all:$(TARGET_COPY_OUT_VENDOR)/etc/preinstall/talkback.apk_all \
     $(FOSS_USERAPP_PREBUILT_DIR)/obtainium.apk_all:$(TARGET_COPY_OUT_VENDOR)/etc/preinstall/obtainium.apk_all
 
+endif # BLISS_SUPER_VANILLA
+
 ifeq ($(USE_AURORA_STORE),true)
 PRODUCT_COPY_FILES += \
     $(FOSS_USERAPP_PREBUILT_DIR)/aurorastore.apk_all:$(TARGET_COPY_OUT_VENDOR)/etc/preinstall/aurorastore.apk_all
@@ -47,8 +49,6 @@ else
 PRODUCT_COPY_FILES += \
     $(FOSS_USERAPP_PREBUILT_DIR)/neostore.apk_all:$(TARGET_COPY_OUT_VENDOR)/etc/preinstall/neostore.apk_all
 endif
-
-endif # BLISS_SUPER_VANILLA
 
 ifneq ($(wildcard $(FOSS_USERAPP_PREBUILT_DIR)/internet_security.apk_all),)
 PRODUCT_COPY_FILES += \
