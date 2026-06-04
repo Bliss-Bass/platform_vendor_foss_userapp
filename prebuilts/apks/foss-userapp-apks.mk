@@ -21,16 +21,19 @@ PRODUCT_COPY_FILES += \
     $(FOSS_USERAPP_PREBUILT_DIR)/preinstall.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/foss-preinstall.rc \
     $(FOSS_USERAPP_PREBUILT_DIR)/preinstall.sh:$(TARGET_COPY_OUT_VENDOR)/etc/preinstall/foss-preinstall.sh
 
-ifneq ($(BLISS_SUPER_VANILLA),true)
 PRODUCT_COPY_FILES += \
     $(FOSS_USERAPP_PREBUILT_DIR)/termux.apk_all:$(TARGET_COPY_OUT_VENDOR)/etc/preinstall/termux.apk_all \
+    $(FOSS_USERAPP_PREBUILT_DIR)/ffupdater.apk_all:$(TARGET_COPY_OUT_VENDOR)/etc/preinstall/ffupdater.apk_all
+
+ifneq ($(BLISS_SUPER_VANILLA),true)
+PRODUCT_COPY_FILES += \
     $(FOSS_USERAPP_PREBUILT_DIR)/davdroid.apk_all:$(TARGET_COPY_OUT_VENDOR)/etc/preinstall/davdroid.apk_all \
     $(FOSS_USERAPP_PREBUILT_DIR)/email.apk_all:$(TARGET_COPY_OUT_VENDOR)/etc/preinstall/email.apk_all \
     $(FOSS_USERAPP_PREBUILT_DIR)/espeak.apk_all:$(TARGET_COPY_OUT_VENDOR)/etc/preinstall/espeak.apk_all \
-    $(FOSS_USERAPP_PREBUILT_DIR)/ffupdater.apk_all:$(TARGET_COPY_OUT_VENDOR)/etc/preinstall/ffupdater.apk_all \
     $(FOSS_USERAPP_PREBUILT_DIR)/gsmlocation.apk_all:$(TARGET_COPY_OUT_VENDOR)/etc/preinstall/gsmlocation.apk_all \
     $(FOSS_USERAPP_PREBUILT_DIR)/materialfiles.apk_all:$(TARGET_COPY_OUT_VENDOR)/etc/preinstall/materialfiles.apk_all \
-    $(FOSS_USERAPP_PREBUILT_DIR)/talkback.apk_all:$(TARGET_COPY_OUT_VENDOR)/etc/preinstall/talkback.apk_all
+    $(FOSS_USERAPP_PREBUILT_DIR)/talkback.apk_all:$(TARGET_COPY_OUT_VENDOR)/etc/preinstall/talkback.apk_all \
+    $(FOSS_USERAPP_PREBUILT_DIR)/obtainium.apk_all:$(TARGET_COPY_OUT_VENDOR)/etc/preinstall/obtainium.apk_all
 
 ifeq ($(USE_AURORA_STORE),true)
 PRODUCT_COPY_FILES += \
@@ -47,9 +50,14 @@ endif
 
 endif # BLISS_SUPER_VANILLA
 
+ifneq ($(wildcard $(FOSS_USERAPP_PREBUILT_DIR)/internet_security.apk_all),)
 PRODUCT_COPY_FILES += \
-    $(FOSS_USERAPP_PREBUILT_DIR)/obtainium.apk_all:$(TARGET_COPY_OUT_VENDOR)/etc/preinstall/obtainium.apk_all \
-    $(FOSS_USERAPP_PREBUILT_DIR)/internet_security.apk_all:$(TARGET_COPY_OUT_VENDOR)/etc/preinstall/internet_security.apk_all \
+    $(FOSS_USERAPP_PREBUILT_DIR)/internet_security.apk_all:$(TARGET_COPY_OUT_VENDOR)/etc/preinstall/internet_security.apk_all
+endif
+
+ifneq ($(wildcard $(FOSS_USERAPP_PREBUILT_DIR)/monterey_standby.apk_all),)
+PRODUCT_COPY_FILES += \
     $(FOSS_USERAPP_PREBUILT_DIR)/monterey_standby.apk_all:$(TARGET_COPY_OUT_VENDOR)/etc/preinstall/monterey_standby.apk_all
+endif
 
 endif # FOSS_USERAPP_PREINSTALL

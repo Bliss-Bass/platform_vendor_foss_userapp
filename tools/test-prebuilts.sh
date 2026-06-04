@@ -19,7 +19,7 @@ echo "== test 1: list apps (core + store) =="
 # shellcheck source=common.sh
 source "${SCRIPT_DIR}/common.sh"
 mapfile -t apps < <(foss_userapp_list_apps)
-expected=(termux.apk_all neostore.apk_all obtainium.apk_all)
+expected=(termux.apk_all ffupdater.apk_all neostore.apk_all obtainium.apk_all)
 for e in "${expected[@]}"; do
     found=0
     for a in "${apps[@]}"; do
