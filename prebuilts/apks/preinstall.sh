@@ -4,13 +4,11 @@
 # Installs *.apk_all universal F-Droid APKs from /vendor/etc/preinstall/.
 #
 
-first_run=$(getprop persist.foss_userapp.first_run)
-
 ARCH=$(getprop ro.bionic.arch)
 APK_PATH=/vendor/etc/preinstall
+LOG_FILE="/data/misc/bassapks/install_apk.log"
 
 install_apk() {
-    LOG_FILE="/data/misc/bassapks/install_apk.log"
     mkdir -p "$(dirname "$LOG_FILE")"
 
     echo "Installing $1" >> "$LOG_FILE"
@@ -87,33 +85,38 @@ set_custom_package_perms()
     fi
 }
 
-POST_INST=/data/vendor/post_inst_complete
+# Do not reuse /data/vendor/post_inst_complete — device init.sh (bootcomplete) writes
+# that marker on sys.boot_completed before this service runs, which would skip installs.
+POST_INST=/data/vendor/foss_userapp_post_inst_complete
 USER_APPS=/system/etc/user_app/*
 BUILD_DATETIME=$(getprop ro.build.date.utc)
 POST_INST_NUM=$(cat "$POST_INST" 2>/dev/null)
 
-if [ ! "$BUILD_DATETIME" = "$POST_INST_NUM" ]; then
-    set_custom_package_perms
-    install_apk termux.apk
-    install_apk davdroid.apk
-    install_apk email.apk
-    install_apk espeak.apk
-    install_apk ffupdater.apk
-    install_apk gsmlocation.apk
-    install_apk materialfiles.apk
-    install_apk talkback.apk
-    install_apk neostore.apk
-    install_apk aurorastore.apk
-    install_apk droidify.apk
-    install_apk obtainium.apk
-    install_apk internet_security.apk
-    install_apk monterey_standby.apk
+mkdir -p "$(dirname "$LOG_FILE")"
+echo "foss-preinstall: build.utc=$BUILD_DATETIME stamp=$POST_INST_NUM" >> "$LOG_FILE"
 
-    for apk in $USER_APPS
-    do
-        pm install "$apk"
-    done
-    rm -f "$POST_INST"
-    touch "$POST_INST"
-    echo "$BUILD_DATETIME" > "$POST_INST"
+if [ -z "$BUILD_DATETIME" ]; then
+    echo "foss-preinstall: skip (ro.build.date.utc unset)" >> "$LOG_FILE"
+    exit 0
 fi
+
+if [ "$BUILD_DATETIME" = "$POST_INST_NUM" ]; then
+    echo "foss-preinstall: skip (already installed for this build)" >> "$LOG_FILE"
+    exit 0
+fi
+
+set_custom_package_perms
+
+for apk_all in "$APK_PATH"/*.apk_all; do
+    [ -f "$apk_all" ] || continue
+    install_apk "$(basename "$apk_all" .apk_all).apk"
+done
+
+for apk in $USER_APPS; do
+    [ -f "$apk" ] || continue
+    pm install "$apk" >> "$LOG_FILE" 2>&1
+done
+
+rm -f "$POST_INST"
+touch "$POST_INST"
+echo "$BUILD_DATETIME" > "$POST_INST"

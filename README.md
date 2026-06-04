@@ -66,3 +66,5 @@ Pin a F-Droid versionCode: `TERMUX_APK_VERSION_CODE=1002 ./tools/download-fdroid
 | `prebuilts/apks/*.apk_all` | F-Droid universal APKs (gitignored) |
 
 Install log on device: `/data/misc/bassapks/install_apk.log`
+
+Per-build stamp (separate from `post_inst_complete` in `init.sh`): `/data/vendor/foss_userapp_post_inst_complete`
