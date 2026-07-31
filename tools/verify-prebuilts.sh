@@ -82,7 +82,7 @@ echo
 
 for output_apk in "${apps[@]}"; do
     row=$(foss_userapp_manifest_row "$output_apk") || continue
-    IFS='|' read -r _ fdroid_pkg require_x86_64 _scope _notes <<< "$row"
+    IFS='|' read -r _ fdroid_pkg require_x86_64 _scope _notes _repo <<< "$row"
 
     apk_path="${PREBUILTS_DIR}/${output_apk}"
     printf "== %s (%s) ==\n" "$output_apk" "$fdroid_pkg"
