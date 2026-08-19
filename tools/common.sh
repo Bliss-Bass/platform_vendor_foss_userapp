@@ -60,9 +60,23 @@ foss_userapp_should_install() {
     foss_userapp_scope_enabled "$scope"
 }
 
+FOSS_USERAPP_DEFAULT_REPO="https://f-droid.org/repo"
+
+# Normalize optional trailing repo column (empty -> default F-Droid repo).
+foss_userapp_repo_base() {
+    local repo="${1:-}"
+    repo="${repo%%$'\r'}"
+    repo="${repo%"${repo##*[![:space:]]}"}"
+    if [[ -z "$repo" ]]; then
+        echo "$FOSS_USERAPP_DEFAULT_REPO"
+    else
+        echo "${repo%/}"
+    fi
+}
+
 foss_userapp_list_apps() {
     local filter="${FOSS_USERAPP_APPS:-}"
-    while IFS='|' read -r output_apk fdroid_pkg require_x86_64 scope _notes; do
+    while IFS='|' read -r output_apk fdroid_pkg require_x86_64 scope _notes _repo; do
         [[ -z "${output_apk// }" || "${output_apk#\#}" != "$output_apk" ]] && continue
         foss_userapp_should_install "$output_apk" "$scope" || continue
         if [[ -n "$filter" ]]; then
@@ -77,10 +91,11 @@ foss_userapp_list_apps() {
 
 foss_userapp_manifest_row() {
     local want="$1"
-    while IFS='|' read -r output_apk fdroid_pkg require_x86_64 scope notes; do
+    while IFS='|' read -r output_apk fdroid_pkg require_x86_64 scope notes repo; do
         [[ -z "${output_apk// }" || "${output_apk#\#}" != "$output_apk" ]] && continue
         if [[ "$output_apk" == "$want" ]]; then
-            echo "${output_apk}|${fdroid_pkg}|${require_x86_64}|${scope}|${notes}"
+            repo="$(foss_userapp_repo_base "$repo")"
+            echo "${output_apk}|${fdroid_pkg}|${require_x86_64}|${scope}|${notes}|${repo}"
             return 0
         fi
     done < "$FOSS_USERAPP_MANIFEST"
@@ -98,7 +113,7 @@ foss_userapp_migrate_legacy_names() {
     local dir="$1"
     local base legacy modern
     for base in termux davdroid email espeak ffupdater gsmlocation materialfiles talkback \
-        neostore obtainium aurorastore droidify; do
+        opencamera xtmapper neostore obtainium aurorastore droidify; do
         legacy="${dir}/${base}.apk"
         modern="${dir}/${base}.apk_all"
         if [[ -f "$legacy" && ! -f "$modern" ]]; then
@@ -108,13 +123,56 @@ foss_userapp_migrate_legacy_names() {
     done
 }
 
+# Cache dir for per-repo index-v1.json lookups (IzzyOnDroid and other F-Droid mirrors).
+foss_userapp_index_cache_dir() {
+    local dir="${TMPDIR:-/tmp}/foss_userapp_fdroid_index_$$"
+    mkdir -p "$dir"
+    echo "$dir"
+}
+
 fetch_fdroid_suggested_version_code() {
     local pkg="$1"
-    curl -fsSL "https://f-droid.org/api/v1/packages/${pkg}" | python3 -c "
+    local repo="${2:-$FOSS_USERAPP_DEFAULT_REPO}"
+    repo="$(foss_userapp_repo_base "$repo")"
+
+    # Official F-Droid has a packages API; mirrors/Izzy use index-v1.json.
+    if [[ "$repo" == "https://f-droid.org/repo" ]]; then
+        curl -fsSL "https://f-droid.org/api/v1/packages/${pkg}" | python3 -c "
 import json, sys
 data = json.load(sys.stdin)
 print(data.get('suggestedVersionCode', ''))
 "
+        return
+    fi
+
+    local cache_dir="${FOSS_USERAPP_INDEX_CACHE:-}"
+    if [[ -z "$cache_dir" ]]; then
+        cache_dir="$(foss_userapp_index_cache_dir)"
+        FOSS_USERAPP_INDEX_CACHE="$cache_dir"
+        export FOSS_USERAPP_INDEX_CACHE
+    fi
+    local key
+    key="$(printf '%s' "$repo" | sha256sum | awk '{print $1}')"
+    local index_file="${cache_dir}/${key}-index-v1.json"
+    if [[ ! -f "$index_file" ]]; then
+        curl -fsSL "${repo}/index-v1.json" -o "$index_file"
+    fi
+    python3 - "$index_file" "$pkg" <<'PY'
+import json, sys
+path, pkg = sys.argv[1], sys.argv[2]
+with open(path, encoding="utf-8") as f:
+    data = json.load(f)
+suggested = None
+for app in data.get("apps") or []:
+    if app.get("packageName") == pkg:
+        suggested = app.get("suggestedVersionCode")
+        break
+if suggested in (None, ""):
+    vers = (data.get("packages") or {}).get(pkg) or []
+    if vers:
+        suggested = vers[0].get("versionCode")
+print(suggested or "")
+PY
 }
 
 # True when a forced download was requested (ax86-lite or generic env names).

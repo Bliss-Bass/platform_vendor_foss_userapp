@@ -1,10 +1,13 @@
-# FOSS preinstall apps — F-Droid universal APK sources
+# FOSS preinstall apps — F-Droid / compatible repo universal APK sources
 #
 # Columns (pipe-separated):
-#   output_file | fdroid_package | require_x86_64 | scope | notes
+#   output_file | package | require_x86_64 | scope | notes | repo
 #
 # output_file uses Glodroid naming on disk: *.apk_all (universal), *.apk_x86_64, etc.
 # preinstall.sh installs termux.apk -> looks for termux.apk_all on device.
+#
+# repo (optional): F-Droid-compatible repo base URL. Defaults to https://f-droid.org/repo
+#   Example IzzyOnDroid: https://apt.izzysoft.de/fdroid/repo
 #
 # scope:
 #   core     — always downloaded/verified when USE_FOSS_USERAPPS is enabled (Termux, FFUpdater)
@@ -15,15 +18,17 @@
 #
 # require_x86_64: yes | warn | no  (see verify-prebuilts.sh)
 
-termux.apk_all|com.termux|yes|core|F-Droid stable universal; needs x86_64 on ax86-lite
-davdroid.apk_all|at.bitfire.davdroid|no|extended|DAVx⁵ calendar/contacts sync
-email.apk_all|eu.faircode.email|no|extended|FairEmail
-espeak.apk_all|com.reecedunn.espeak|no|extended|eSpeak TTS
-ffupdater.apk_all|de.marmaro.krt.ffupdater|no|core|FFUpdater
-gsmlocation.apk_all|org.fitchfamily.android.gsmlocation|no|extended|GSM Location
-materialfiles.apk_all|me.zhanghai.android.files|no|extended|Material Files
-talkback.apk_all|com.android.talkback|no|extended|TalkBack accessibility
-neostore.apk_all|com.machiav3lli.fdroid|no|store|Neo Store (com.machiav3lli.fdroid)
-aurorastore.apk_all|com.aurora.store|no|aurora|When USE_AURORA_STORE=true
-droidify.apk_all|com.looker.droidify|no|droidify|When USE_DROIDIFY_APP=true
-obtainium.apk_all|dev.imranr.obtainium.fdroid|warn|extended|F-Droid flavor for store updates
+termux.apk_all|com.termux|yes|core|F-Droid stable universal; needs x86_64 on ax86-lite|
+davdroid.apk_all|at.bitfire.davdroid|no|extended|DAVx⁵ calendar/contacts sync|
+email.apk_all|eu.faircode.email|no|extended|FairEmail|
+espeak.apk_all|com.reecedunn.espeak|no|extended|eSpeak TTS|
+ffupdater.apk_all|de.marmaro.krt.ffupdater|no|core|FFUpdater|
+gsmlocation.apk_all|org.fitchfamily.android.gsmlocation|no|extended|GSM Location|
+materialfiles.apk_all|me.zhanghai.android.files|no|extended|Material Files|
+talkback.apk_all|com.android.talkback|no|extended|TalkBack accessibility|
+opencamera.apk_all|net.sourceforge.opencamera|no|extended|Open Camera|
+xtmapper.apk_all|xtr.keymapper|no|extended|XTMapper (not on f-droid.org)|https://apt.izzysoft.de/fdroid/repo
+neostore.apk_all|com.machiav3lli.fdroid|no|store|Neo Store (com.machiav3lli.fdroid)|
+aurorastore.apk_all|com.aurora.store|no|aurora|When USE_AURORA_STORE=true|
+droidify.apk_all|com.looker.droidify|no|droidify|When USE_DROIDIFY_APP=true|
+obtainium.apk_all|dev.imranr.obtainium.fdroid|warn|extended|F-Droid flavor for store updates|

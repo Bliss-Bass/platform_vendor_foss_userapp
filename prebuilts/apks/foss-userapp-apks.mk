@@ -33,6 +33,8 @@ PRODUCT_COPY_FILES += \
     $(FOSS_USERAPP_PREBUILT_DIR)/gsmlocation.apk_all:$(TARGET_COPY_OUT_VENDOR)/etc/preinstall/gsmlocation.apk_all \
     $(FOSS_USERAPP_PREBUILT_DIR)/materialfiles.apk_all:$(TARGET_COPY_OUT_VENDOR)/etc/preinstall/materialfiles.apk_all \
     $(FOSS_USERAPP_PREBUILT_DIR)/talkback.apk_all:$(TARGET_COPY_OUT_VENDOR)/etc/preinstall/talkback.apk_all \
+    $(FOSS_USERAPP_PREBUILT_DIR)/opencamera.apk_all:$(TARGET_COPY_OUT_VENDOR)/etc/preinstall/opencamera.apk_all \
+    $(FOSS_USERAPP_PREBUILT_DIR)/xtmapper.apk_all:$(TARGET_COPY_OUT_VENDOR)/etc/preinstall/xtmapper.apk_all \
     $(FOSS_USERAPP_PREBUILT_DIR)/obtainium.apk_all:$(TARGET_COPY_OUT_VENDOR)/etc/preinstall/obtainium.apk_all
 
 endif # BLISS_SUPER_VANILLA

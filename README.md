@@ -2,7 +2,7 @@
 
 FOSS applications installed on first boot. Adapted from [Glodroid](https://github.com/GloDroid/glodroid_external_apks).
 
-APK prebuilts are **not** committed. Download F-Droid universal builds with the scripts in `tools/`:
+APK prebuilts are **not** committed. Download universal builds from F-Droid (and optional alternate repos such as IzzyOnDroid) with the scripts in `tools/`:
 
 ```bash
 # From this repo checkout:
@@ -46,24 +46,26 @@ Legacy Bliss-Bass FOSS builds also enable preinstall when `BLISS_BUILD_VARIANT=f
 | `USE_AURORA_STORE=true` | Include Aurora Store |
 | `USE_DROIDIFY_APP=true` | Droidify instead of Neo Store |
 
-Every FOSS build includes **Termux** and **FFUpdater**. The extended set adds **Obtainium**, **DAVx⁵**, **FairEmail**, **eSpeak**, **GSM Location**, **Material Files**, **TalkBack**, and **Neo Store** (omitted when `BLISS_SUPER_VANILLA=true`). Optional prebuilts: `internet_security.apk_all`, `monterey_standby.apk_all` (copied only if present).
+Every FOSS build includes **Termux** and **FFUpdater**. The extended set adds **Obtainium**, **DAVx⁵**, **FairEmail**, **eSpeak**, **GSM Location**, **Material Files**, **TalkBack**, **Open Camera**, **XTMapper**, and **Neo Store** (omitted when `BLISS_SUPER_VANILLA=true`). Optional prebuilts: `internet_security.apk_all`, `monterey_standby.apk_all` (copied only if present).
+
+**XTMapper** (`xtr.keymapper`) is not on f-droid.org; `tools/apps.manifest` points it at IzzyOnDroid (`https://apt.izzysoft.de/fdroid/repo`). Other apps default to the main F-Droid repo.
 
 Prebuilt files on disk use Glodroid names (`termux.apk_all`, not `termux.apk`) so Android 16 Soong fsgen accepts `PRODUCT_COPY_FILES` entries.
 
-Pin a F-Droid versionCode: `TERMUX_APK_VERSION_CODE=1002 ./tools/download-fdroid-apks.sh`
+Pin a versionCode: `TERMUX_APK_VERSION_CODE=1002 ./tools/download-fdroid-apks.sh`
 
 ## Layout
 
 | Path | Role |
 |------|------|
-| `tools/apps.manifest` | F-Droid package map |
+| `tools/apps.manifest` | Package map (optional per-app repo URL) |
 | `tools/download-fdroid-apks.sh` | Download universal APKs |
 | `tools/verify-prebuilts.sh` | ABI / metadata checks |
 | `tools/sync-prebuilts.sh` | Download-if-missing + verify |
 | `prebuilts/apks/foss-userapp-apks.mk` | PRODUCT_COPY_FILES |
 | `prebuilts/apks/preinstall.sh` | First-boot installer |
 | `prebuilts/apks/preinstall.rc` | Init service |
-| `prebuilts/apks/*.apk_all` | F-Droid universal APKs (gitignored) |
+| `prebuilts/apks/*.apk_all` | Universal APKs (gitignored) |
 
 Install log on device: `/data/misc/bassapks/install_apk.log`
 
