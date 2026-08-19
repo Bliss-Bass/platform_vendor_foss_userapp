@@ -50,14 +50,8 @@ PRODUCT_COPY_FILES += \
     $(FOSS_USERAPP_PREBUILT_DIR)/neostore.apk_all:$(TARGET_COPY_OUT_VENDOR)/etc/preinstall/neostore.apk_all
 endif
 
-ifneq ($(wildcard $(FOSS_USERAPP_PREBUILT_DIR)/internet_security.apk_all),)
-PRODUCT_COPY_FILES += \
-    $(FOSS_USERAPP_PREBUILT_DIR)/internet_security.apk_all:$(TARGET_COPY_OUT_VENDOR)/etc/preinstall/internet_security.apk_all
-endif
-
-ifneq ($(wildcard $(FOSS_USERAPP_PREBUILT_DIR)/monterey_standby.apk_all),)
-PRODUCT_COPY_FILES += \
-    $(FOSS_USERAPP_PREBUILT_DIR)/monterey_standby.apk_all:$(TARGET_COPY_OUT_VENDOR)/etc/preinstall/monterey_standby.apk_all
-endif
-
 endif # FOSS_USERAPP_PREINSTALL
+
+# Internet Security and Monterey Standby moved to their own vendor packages:
+# vendor/ax86-lite/vendor_packages/{InternetSecurity,MontereyStandby}
+# (USE_INTERNET_SECURITY / USE_MONTEREY_STANDBY).
