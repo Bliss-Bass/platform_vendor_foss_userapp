@@ -54,6 +54,28 @@ foss_userapp_scope_enabled() {
 foss_userapp_should_install() {
     local output_apk="$1"
     local scope="$2"
+    if [[ "${USE_MINIMAL_FOSS_USERAPPS:-false}" == "true" ]]; then
+        case "$output_apk" in
+            ffupdater.apk_all|obtainium.apk_all)
+                return 0
+                ;;
+            neostore.apk_all)
+                [[ "${USE_DROIDIFY_APP:-false}" != "true" ]]
+                return
+                ;;
+            droidify.apk_all)
+                [[ "${USE_DROIDIFY_APP:-false}" == "true" ]]
+                return
+                ;;
+            aurorastore.apk_all)
+                [[ "${USE_AURORA_STORE:-false}" == "true" ]]
+                return
+                ;;
+            *)
+                return 1
+                ;;
+        esac
+    fi
     if [[ "${BLISS_SUPER_VANILLA:-false}" == "true" && "$scope" != "core" ]]; then
         return 1
     fi

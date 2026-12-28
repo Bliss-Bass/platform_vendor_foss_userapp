@@ -15,6 +15,7 @@
 #   store    — default store (Neo Store) when USE_DROIDIFY_APP is not set
 #   droidify — only when USE_DROIDIFY_APP=true
 #   aurora   — only when USE_AURORA_STORE=true
+# USE_MINIMAL_FOSS_USERAPPS downloads only FFUpdater, Obtainium, and the selected store.
 #
 # require_x86_64: yes | warn | no  (see verify-prebuilts.sh)
 
